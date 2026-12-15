@@ -1,0 +1,175 @@
+/* КР №3: mobile-first адаптация WearShop без CSS-фреймворков. */
+img,
+picture,
+svg {
+	max-width: 100%;
+}
+
+body {
+	min-width: 320px;
+	overflow-wrap: anywhere;
+}
+
+.site-header__inner {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.75rem;
+}
+
+.site-header__logo {
+	text-align: center;
+}
+
+.site-nav__list {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.25rem;
+	margin-top: 0;
+}
+
+.site-nav__link {
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.products-grid,
+.catalog-products .products-grid {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.catalog-layout {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas:
+		"filters"
+		"products";
+}
+
+.catalog-filters {
+	position: static;
+}
+
+.product-detail {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.product-detail > * {
+	min-width: 0;
+}
+
+.order-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+
+.order-form__field {
+	min-width: 0;
+	margin-bottom: 0;
+}
+
+.order-form__input,
+.order-form__select,
+.order-form__textarea {
+	min-width: 0;
+}
+
+.order-form__hint,
+.order-form__selection,
+.order-form__actions {
+	grid-column: 1 / -1;
+}
+
+.order-form__actions {
+	flex-wrap: wrap;
+}
+
+.table-wrap {
+	max-width: 100%;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+.product-table {
+	min-width: 42rem;
+}
+
+.site-footer__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1rem;
+}
+
+@media (min-width: 768px) {
+	.site-header__inner {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.site-header__logo {
+		text-align: left;
+		flex: 0 0 auto;
+	}
+
+	.site-nav__list {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	.site-nav__link {
+		padding-inline: 0.75rem;
+	}
+
+	.products-grid,
+	.catalog-products .products-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.product-detail {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: center;
+	}
+
+	.order-form {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1200px) {
+	.site-header__inner {
+		padding-inline: 0;
+	}
+
+	.catalog-layout {
+		grid-template-columns: 260px minmax(0, 1fr);
+		grid-template-areas: "filters products";
+	}
+
+	.catalog-filters {
+		position: sticky;
+		top: 1rem;
+	}
+
+	.products-grid,
+	.catalog-products .products-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.order-page .order-form {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
