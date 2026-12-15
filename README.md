@@ -2,6 +2,8 @@
 
 **Ермаков Артем Владимирович · ЭФБО 04-25**
 
+**Репозиторий:** [github.com/uroddddd/kr3-responsive-shop](https://github.com/uroddddd/kr3-responsive-shop)
+
 КР №3 продолжает многостраничный HTML/CSS-проект магазина одежды WearShop из КР №1. Проект КР №2 на Bootstrap использовался только как контекст предметной области: Bootstrap в этой работе не подключён.
 
 ## Страницы
